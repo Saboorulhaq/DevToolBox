@@ -1,9 +1,19 @@
 export type ToolId =
+  | "playground"
   | "html-colors"
+  | "css-fonts"
   | "diff"
+  | "favicon"
   | "hex-rgb"
+  | "htaccess"
   | "image-editor"
-  | "color-explorer";
+  | "regex"
+  | "color-explorer"
+  | "rgb-hex"
+  | "sprite"
+  | "epoch"
+  | "speed-test"
+  | "permissions";
 
 export type Tool = {
   id: ToolId;

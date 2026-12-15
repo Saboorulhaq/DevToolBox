@@ -12,6 +12,16 @@ import DiffTool from "./components/tools/DiffTool";
 import HexRgbTool from "./components/tools/HexRgbTool";
 import ImageEditorTool from "./components/tools/ImageEditorTool";
 import ColorExplorerTool from "./components/tools/ColorExplorerTool";
+import PlaygroundTool from "./components/tools/PlaygroundTool";
+import CssFontsTool from "./components/tools/CssFontsTool";
+import FaviconTool from "./components/tools/FaviconTool";
+import HtaccessTool from "./components/tools/HtaccessTool";
+import RegexTool from "./components/tools/RegexTool";
+import RgbHexTool from "./components/tools/RgbHexTool";
+import SpriteTool from "./components/tools/SpriteTool";
+import EpochTool from "./components/tools/EpochTool";
+import SpeedTestTool from "./components/tools/SpeedTestTool";
+import PermissionsTool from "./components/tools/PermissionsTool";
 
 export default function Home() {
   const [active, setActive] = useState<ToolId>("html-colors");
@@ -106,8 +116,8 @@ export default function Home() {
             <span>Less busywork.</span>
           </h1>
           <p>
-            Simple, fast browser-based tools for colors, code comparison and
-            image editing.
+            Simple, fast tools for colors, code, timestamps, images, server
+            config and more.
           </p>
           <a className="explore" href="#tools">
             Explore tools ↓
@@ -184,6 +194,22 @@ export default function Home() {
               <ImageEditorTool onNotice={setNotice} />
             )}
             {active === "color-explorer" && <ColorExplorerTool onCopy={copy} />}
+            {active === "playground" && <PlaygroundTool onCopy={copy} />}
+            {active === "css-fonts" && <CssFontsTool onCopy={copy} />}
+            {active === "favicon" && (
+              <FaviconTool onCopy={copy} onNotice={setNotice} />
+            )}
+            {active === "htaccess" && (
+              <HtaccessTool onCopy={copy} onNotice={setNotice} />
+            )}
+            {active === "regex" && <RegexTool onCopy={copy} />}
+            {active === "rgb-hex" && <RgbHexTool onCopy={copy} />}
+            {active === "sprite" && (
+              <SpriteTool onCopy={copy} onNotice={setNotice} />
+            )}
+            {active === "epoch" && <EpochTool onCopy={copy} />}
+            {active === "speed-test" && <SpeedTestTool onCopy={copy} />}
+            {active === "permissions" && <PermissionsTool onCopy={copy} />}
 
             {notice && (
               <div className="notice">

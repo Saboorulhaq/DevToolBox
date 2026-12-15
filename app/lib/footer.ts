@@ -23,13 +23,13 @@ export const footerColumns: FooterColumn[] = [
   {
     title: "Popular",
     links: [
-      { label: "Epoch & Unix Timestamp Conversion Tools" },
-      { label: "RegEx Testing" },
+      { label: "Epoch & Unix Timestamp Conversion Tools", toolId: "epoch" },
+      { label: "RegEx Testing", toolId: "regex" },
       { label: "URL Encode/Decode" },
       { label: "MD5 Hash Generator" },
       { label: "JSON Formatter & Beautifier" },
       { label: "HEX to RGB Color Converter", toolId: "hex-rgb" },
-      { label: "CSS Fonts" },
+      { label: "CSS Fonts", toolId: "css-fonts" },
     ],
   },
   {
