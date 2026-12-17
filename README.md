@@ -102,3 +102,17 @@ The simplest option is [Vercel](https://vercel.com/). Import the repository, and
 ## Contributing
 
 Issues and pull requests are welcome. Please run `npm run lint` and `npm run build` before submitting changes.
+
+## Site URL (SEO)
+
+Canonical URLs, the sitemap and social tags are built from `NEXT_PUBLIC_SITE_URL`.
+Set it to your real domain before deploying, e.g. `NEXT_PUBLIC_SITE_URL=https://yourdomain.com`
+(otherwise a placeholder is used, see `app/lib/site.ts`).
+
+## Adding a tool
+
+1. Add the component in `app/components/tools/` and render it in `app/components/ToolRunner.tsx`.
+2. Add an entry (with `slug` and `group`) in `app/lib/tools.ts` and its id in `app/lib/types.ts`.
+3. Add its how-to guide in `app/lib/guides.ts`.
+
+The page `/tools/webdev/<slug>`, the hover menu, sitemap and search pick it up automatically.

@@ -1,10 +1,36 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import SiteHeader from "./components/SiteHeader";
+import Footer from "./components/Footer";
+import { SITE_NAME, SITE_URL } from "./lib/site";
+
+const description =
+  "Free online developer tools: epoch & Unix timestamp converter, regex tester, HEX/RGB color converters, diff checker, .htaccess generator, favicon generator and more. Everything runs in your browser.";
 
 export const metadata: Metadata = {
-  title: "DevToolbox — free online developer utilities",
-  description:
-    "Fast browser-based tools: HTML color codes, text diff, HEX to RGB converter, image editor and RGB/HEX color explorer. Everything runs locally in your browser.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "DevToolbox — free online developer utilities",
+    template: `%s | ${SITE_NAME}`,
+  },
+  description,
+  applicationName: SITE_NAME,
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: "DevToolbox — free online developer utilities",
+    description,
+    url: "/",
+  },
+  twitter: {
+    card: "summary",
+    title: "DevToolbox — free online developer utilities",
+    description,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#050806",
 };
 
 export default function RootLayout({
@@ -14,7 +40,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <SiteHeader />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }

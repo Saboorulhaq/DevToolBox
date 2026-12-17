@@ -107,7 +107,9 @@ const DURATIONS: [string, string][] = [
 ];
 
 export default function EpochTool({ onCopy }: Props) {
-  const [now, setNow] = useState(() => Date.now());
+  // The clock is read after mount so the server-rendered HTML matches the
+  // first client render (no hydration mismatch).
+  const [now, setNow] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
   const [timeZone, setTimeZone] = useState("UTC");
   const [zones, setZones] = useState<string[]>(["UTC"]);
@@ -115,14 +117,13 @@ export default function EpochTool({ onCopy }: Props) {
   const [tsInput, setTsInput] = useState("");
   const [tsResult, setTsResult] = useState<{ ms: number; unit: string } | null | "bad">(null);
 
-  const initial = new Date();
   const [dt, setDt] = useState({
-    year: String(initial.getUTCFullYear()),
-    month: String(initial.getUTCMonth() + 1),
-    day: String(initial.getUTCDate()),
-    hour: String(initial.getUTCHours()),
-    minute: String(initial.getUTCMinutes()),
-    second: String(initial.getUTCSeconds()),
+    year: "",
+    month: "",
+    day: "",
+    hour: "",
+    minute: "",
+    second: "",
   });
   const [dtResult, setDtResult] = useState<number | "bad" | null>(null);
 
@@ -136,14 +137,31 @@ export default function EpochTool({ onCopy }: Props) {
     if (local) setTimeZone(local);
   }, []);
 
+  // Start the clock and pre-fill the date fields with the current UTC time.
+  useEffect(() => {
+    const d = new Date();
+    setNow(d.getTime());
+    setDt({
+      year: String(d.getUTCFullYear()),
+      month: String(d.getUTCMonth() + 1),
+      day: String(d.getUTCDate()),
+      hour: String(d.getUTCHours()),
+      minute: String(d.getUTCMinutes()),
+      second: String(d.getUTCSeconds()),
+    });
+  }, []);
+
   useEffect(() => {
     if (paused) return;
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
   }, [paused]);
 
-  const nowSec = Math.floor(now / 1000);
-  const nowFmt = useMemo(() => formatAll(nowSec * 1000, timeZone), [nowSec, timeZone]);
+  const nowSec = now === null ? null : Math.floor(now / 1000);
+  const nowFmt = useMemo(
+    () => (nowSec === null ? null : formatAll(nowSec * 1000, timeZone)),
+    [nowSec, timeZone],
+  );
   const tsFmt = tsResult && tsResult !== "bad" ? formatAll(tsResult.ms, timeZone) : null;
 
   function convertTimestamp() {
@@ -194,10 +212,10 @@ export default function EpochTool({ onCopy }: Props) {
     <div className="tool-content">
       <div className="clock-box">
         <small>THE CURRENT EPOCH UNIX TIMESTAMP</small>
-        <strong>{nowSec}</strong>
+        <strong>{nowSec ?? "…"}</strong>
         <span>Seconds since Jan 01 1970 (UTC)</span>
         <div className="button-row">
-          <button className="secondary small" onClick={() => onCopy(String(nowSec))}>
+          <button className="secondary small" onClick={() => nowSec !== null && onCopy(String(nowSec))}>
             Copy
           </button>
           <button className="secondary small" onClick={() => setPaused((p) => !p)}>
@@ -226,7 +244,7 @@ export default function EpochTool({ onCopy }: Props) {
           value={tsInput}
           onChange={(e) => setTsInput(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && convertTimestamp()}
-          placeholder={String(nowSec)}
+          placeholder={nowSec === null ? "" : String(nowSec)}
           spellCheck={false}
           inputMode="numeric"
         />

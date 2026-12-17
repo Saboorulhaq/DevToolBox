@@ -1,49 +1,18 @@
-"use client";
-
 import Link from "next/link";
 import { footerColumns, type FooterLink } from "../lib/footer";
-import type { ToolId } from "../lib/types";
+import { tools, toolPath } from "../lib/tools";
+import { LogoMark } from "./Logo";
 
-type Props = {
-  /** Provided by the home page so tool links can open the tool in place. */
-  onSelectTool?: (id: ToolId) => void;
-};
+function FooterItem({ link }: { link: FooterLink }) {
+  const tool = link.toolId ? tools.find((t) => t.id === link.toolId) : null;
+  const href = tool ? toolPath(tool) : link.href;
 
-function FooterItem({
-  link,
-  onSelectTool,
-}: {
-  link: FooterLink;
-  onSelectTool?: (id: ToolId) => void;
-}) {
-  const toolId = link.toolId;
-
-  if (toolId) {
-    if (onSelectTool) {
-      return (
-        <button
-          type="button"
-          className="footer-link"
-          onClick={() => onSelectTool(toolId)}
-        >
-          {link.label}
-        </button>
-      );
-    }
-    // Not on the home page (e.g. About): go home to the tools section.
-    return (
-      <Link className="footer-link" href={`/#${toolId}`}>
-        {link.label}
-      </Link>
-    );
-  }
-
-  if (link.href) {
-    if (link.href.startsWith("http")) {
+  if (href) {
+    if (href.startsWith("http")) {
       return (
         <a
           className="footer-link"
-          href={link.href}
+          href={href}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -52,7 +21,7 @@ function FooterItem({
       );
     }
     return (
-      <Link className="footer-link" href={link.href}>
+      <Link className="footer-link" href={href}>
         {link.label}
       </Link>
     );
@@ -65,15 +34,17 @@ function FooterItem({
   );
 }
 
-export default function Footer({ onSelectTool }: Props) {
+export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="footer-inner">
         <div className="footer-grid">
           <div className="footer-brand">
-            <Link className="brand" href="/">
-              <span className="brandmark">DTB</span>
-              <span>DevToolbox</span>
+            <Link className="brand" href="/" aria-label="DevToolbox home">
+              <LogoMark size={30} />
+              <span className="brand-text">
+                Dev<span className="accent">Toolbox</span>
+              </span>
             </Link>
             <p>
               Free online tools for developers and everyone else. No sign-up, no
@@ -87,7 +58,7 @@ export default function Footer({ onSelectTool }: Props) {
               <ul>
                 {col.links.map((link) => (
                   <li key={link.label}>
-                    <FooterItem link={link} onSelectTool={onSelectTool} />
+                    <FooterItem link={link} />
                   </li>
                 ))}
               </ul>

@@ -2,15 +2,10 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { tools } from "../lib/tools";
+import { tools, toolPath } from "../lib/tools";
 import type { ToolId } from "../lib/types";
 
-type Props = {
-  /** Home page passes this so a result opens the tool in place. */
-  onSelectTool?: (id: ToolId) => void;
-};
-
-export default function SearchBar({ onSelectTool }: Props) {
+export default function SearchBar() {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -59,8 +54,8 @@ export default function SearchBar({ onSelectTool }: Props) {
     setQuery("");
     setHighlight(0);
     inputRef.current?.blur();
-    if (onSelectTool) onSelectTool(id);
-    else router.push(`/#${id}`);
+    const tool = tools.find((t) => t.id === id);
+    if (tool) router.push(toolPath(tool));
   }
 
   function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {

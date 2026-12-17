@@ -2,7 +2,7 @@ import type { ToolId } from "./types";
 
 /**
  * A footer link has three possible states:
- *  - toolId  -> opens that tool on the home page
+ *  - toolId  -> links to that tool's own page
  *  - href    -> normal link ("/about" or "https://...")
  *  - neither -> shown as dimmed "coming soon" text (not clickable)
  *
@@ -35,7 +35,7 @@ export const footerColumns: FooterColumn[] = [
   {
     title: "Categories",
     links: [
-      { label: "Web Dev", href: "/#tools" },
+      { label: "Web Dev", href: "/tools/webdev" },
       { label: "Conversion" },
       { label: "Encode / Decode" },
       { label: "Formatters" },
