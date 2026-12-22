@@ -193,7 +193,7 @@ export default function ConversionTool({ slug }: Props) {
   function run(value = input) {
     try {
       setError("");
-      let result = slug === "convert-files"
+      const result = slug === "convert-files"
         ? convertData(value.trim().startsWith("<") ? "xml-to-json-converter" : /^[\[{]/.test(value.trim()) ? "json-to-csv-converter" : "csv-to-json-converter", value)
         : isData ? convertData(slug, value)
         : isNumber ? convertNumber(slug, value, unitFrom, unitTo)
