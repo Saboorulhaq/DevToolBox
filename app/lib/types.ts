@@ -23,5 +23,4 @@ export type Tool = {
   group: ToolGroup;
   name: string;
   description: string;
-  icon: string;
 };

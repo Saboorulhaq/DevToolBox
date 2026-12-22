@@ -135,7 +135,7 @@ export default function SiteHeader() {
     };
   }, [closeAll]);
 
-  const activeSection = pathname.startsWith(WEBDEV_PATH) ? "web-dev" : null;
+  const activeSection = pathname.startsWith(WEBDEV_PATH) ? "web-dev" : pathname.startsWith("/tools/conversion") ? "conversion" : null;
 
   return (
     <header className="site-header">

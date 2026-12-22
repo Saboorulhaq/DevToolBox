@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "../../../components/Breadcrumbs";
 import ToolRunner from "../../../components/ToolRunner";
+import { LogoMark } from "../../../components/Logo";
 import ToolGuide from "../../../components/ToolGuide";
 import { getToolBySlug, tools, toolPath, WEBDEV_PATH } from "../../../lib/tools";
 import { guides } from "../../../lib/guides";
@@ -126,7 +127,7 @@ export default async function ToolPage({
             <p>{tool.description}</p>
           </div>
           <div className="panel-icon" aria-hidden="true">
-            {tool.icon}
+            <LogoMark size={36} />
           </div>
         </div>
 

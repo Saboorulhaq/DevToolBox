@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { tools, toolPath } from "./lib/tools";
+import { conversionTools, conversionPath } from "./lib/conversion-tools";
 import { SITE_URL } from "./lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -7,6 +8,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${SITE_URL}/`, lastModified: now, priority: 1 },
     { url: `${SITE_URL}/tools/webdev`, lastModified: now, priority: 0.8 },
+    { url: `${SITE_URL}/tools/conversion`, lastModified: now, priority: 0.8 },
+    ...conversionTools.map((tool) => ({
+      url: `${SITE_URL}${conversionPath(tool.slug)}`,
+      lastModified: now,
+      priority: 0.85,
+    })),
     ...tools.map((t) => ({
       url: `${SITE_URL}${toolPath(t)}`,
       lastModified: now,

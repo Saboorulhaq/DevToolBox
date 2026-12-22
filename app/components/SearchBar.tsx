@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { tools, toolPath } from "../lib/tools";
-import type { ToolId } from "../lib/types";
+import { conversionTools, conversionPath } from "../lib/conversion-tools";
+import { LogoMark } from "./Logo";
 
 export default function SearchBar() {
   const router = useRouter();
@@ -15,9 +16,12 @@ export default function SearchBar() {
 
   // Every word typed must appear in the tool's name or description.
   const results = useMemo(() => {
+    const all = [
+      ...tools.map((tool) => ({ id: tool.id, name: tool.name, description: tool.description, href: toolPath(tool) })),
+      ...conversionTools.map((tool) => ({ id: `conversion-${tool.slug}`, name: tool.name, description: `Free ${tool.group} conversion tool`, href: conversionPath(tool.slug) })),
+    ];
     const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
-    if (terms.length === 0) return tools;
-    return tools.filter((tool) => {
+    return terms.length === 0 ? all : all.filter((tool) => {
       const text = `${tool.name} ${tool.description}`.toLowerCase();
       return terms.every((term) => text.includes(term));
     });
@@ -49,13 +53,12 @@ export default function SearchBar() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  function select(id: ToolId) {
+  function select(href: string) {
     setOpen(false);
     setQuery("");
     setHighlight(0);
     inputRef.current?.blur();
-    const tool = tools.find((t) => t.id === id);
-    if (tool) router.push(toolPath(tool));
+    router.push(href);
   }
 
   function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
@@ -68,7 +71,7 @@ export default function SearchBar() {
     } else if (e.key === "Enter") {
       if (open && results[active]) {
         e.preventDefault();
-        select(results[active].id);
+        select(results[active].href);
       }
     } else if (e.key === "Escape") {
       setOpen(false);
@@ -135,9 +138,9 @@ export default function SearchBar() {
                 aria-selected={i === active}
                 className="search-option"
                 onMouseEnter={() => setHighlight(i)}
-                onClick={() => select(tool.id)}
+                onClick={() => select(tool.href)}
               >
-                <span className="search-option-icon">{tool.icon}</span>
+                <span className="search-option-icon"><LogoMark size={18} /></span>
                 <div>
                   <strong>{tool.name}</strong>
                   <small>{tool.description}</small>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "../../components/Breadcrumbs";
+import { LogoMark } from "../../components/Logo";
 import { tools, toolGroups, toolPath } from "../../lib/tools";
 
 export const metadata: Metadata = {
@@ -37,7 +38,7 @@ export default function WebDevIndex() {
                 .map((tool) => (
                   <Link className="tool-card" href={toolPath(tool)} key={tool.id}>
                     <span className="tool-card-icon" aria-hidden="true">
-                      {tool.icon}
+                      <LogoMark size={22} />
                     </span>
                     <strong>{tool.name}</strong>
                     <small>{tool.description}</small>

@@ -1486,19 +1486,10 @@ a.mega-link:focus-visible {
   color: var(--muted);
   font-size: 0.84rem;
 }
-.mega-soon a,
-.mega-all {
+.mega-soon a {
   color: var(--accent);
   font-weight: 600;
 }
-.mega-all {
-  display: block;
-  margin-top: 10px;
-  padding: 10px 8px 0;
-  border-top: 1px solid var(--border);
-  font-size: 0.88rem;
-}
-.mega-all:hover,
 .mega-soon a:hover {
   text-decoration: underline;
 }
@@ -1811,3 +1802,27 @@ a.mega-link:focus-visible {
     padding: 4px 6px 10px;
   }
 }
+
+
+/* Conversion tools */
+.conversion-tool .conversion-input {
+  width: 100%;
+  min-height: 210px;
+  resize: vertical;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font: 0.88rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.conversion-tool .conversion-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.conversion-output-wrap { display: flex; flex-direction: column; gap: 10px; }
+.conversion-output { max-height: 460px; min-height: 70px; }
+.conversion-tool .field-label { gap: 9px; }
+.conversion-unit-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.conversion-unit-row select { width: 100%; }
+@media (max-width: 560px) { .conversion-unit-row { grid-template-columns: 1fr; } }
