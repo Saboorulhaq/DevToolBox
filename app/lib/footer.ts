@@ -36,7 +36,7 @@ export const footerColumns: FooterColumn[] = [
     title: "Categories",
     links: [
       { label: "Web Dev", href: "/tools/webdev" },
-      { label: "Conversion" },
+      { label: "Conversion", href: "/tools/conversion" },
       { label: "Encode / Decode" },
       { label: "Formatters" },
       { label: "Internet" },

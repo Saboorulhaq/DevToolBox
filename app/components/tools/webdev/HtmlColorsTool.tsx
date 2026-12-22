@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { palette } from "../../lib/color-utils";
+import { palette } from "../../../lib/color-utils";
 
 type Props = { onCopy: (value: string) => void };
 

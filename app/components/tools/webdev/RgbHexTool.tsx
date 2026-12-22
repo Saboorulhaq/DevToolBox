@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { rgbToHex, rgbToHsl } from "../../lib/color-utils";
+import { rgbToHex, rgbToHsl } from "../../../lib/color-utils";
 
 type Props = { onCopy: (value: string) => void };
 

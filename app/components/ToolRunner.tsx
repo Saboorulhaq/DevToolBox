@@ -3,21 +3,21 @@
 import { useState } from "react";
 import type { ToolId } from "../lib/types";
 
-import HtmlColorsTool from "./tools/HtmlColorsTool";
-import DiffTool from "./tools/DiffTool";
-import HexRgbTool from "./tools/HexRgbTool";
-import ImageEditorTool from "./tools/ImageEditorTool";
-import ColorExplorerTool from "./tools/ColorExplorerTool";
-import PlaygroundTool from "./tools/PlaygroundTool";
-import CssFontsTool from "./tools/CssFontsTool";
-import FaviconTool from "./tools/FaviconTool";
-import HtaccessTool from "./tools/HtaccessTool";
-import RegexTool from "./tools/RegexTool";
-import RgbHexTool from "./tools/RgbHexTool";
-import SpriteTool from "./tools/SpriteTool";
-import EpochTool from "./tools/EpochTool";
-import SpeedTestTool from "./tools/SpeedTestTool";
-import PermissionsTool from "./tools/PermissionsTool";
+import HtmlColorsTool from "./tools/webdev/HtmlColorsTool";
+import DiffTool from "./tools/webdev/DiffTool";
+import HexRgbTool from "./tools/webdev/HexRgbTool";
+import ImageEditorTool from "./tools/webdev/ImageEditorTool";
+import ColorExplorerTool from "./tools/webdev/ColorExplorerTool";
+import PlaygroundTool from "./tools/webdev/PlaygroundTool";
+import CssFontsTool from "./tools/webdev/CssFontsTool";
+import FaviconTool from "./tools/webdev/FaviconTool";
+import HtaccessTool from "./tools/webdev/HtaccessTool";
+import RegexTool from "./tools/webdev/RegexTool";
+import RgbHexTool from "./tools/webdev/RgbHexTool";
+import SpriteTool from "./tools/webdev/SpriteTool";
+import EpochTool from "./tools/webdev/EpochTool";
+import SpeedTestTool from "./tools/webdev/SpeedTestTool";
+import PermissionsTool from "./tools/webdev/PermissionsTool";
 
 function legacyCopy(value: string) {
   const el = document.createElement("textarea");
