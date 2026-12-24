@@ -3,15 +3,19 @@ import Link from "next/link";
 import Breadcrumbs from "../../components/Breadcrumbs";
 import { LogoMark } from "../../components/Logo";
 import { conversionTools, conversionPath } from "../../lib/conversion-tools";
+import { pageMetadata } from "../../lib/seo";
+import { JsonLd, breadcrumbLd } from "../../lib/jsonld";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Online Conversion Tools",
   description: "Free online converters for CSV, JSON, XML, binary, decimal, hexadecimal, octal, text and data sizes.",
-  alternates: { canonical: "/tools/conversion" },
-};
+  path: "/tools/conversion",
+  brand: true,
+});
 const groups = [{ id: "data", title: "Data" }, { id: "numbers", title: "Numbers" }, { id: "strings", title: "Strings" }] as const;
 export default function ConversionIndex() {
   return <main className="shell">
+    <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Conversion", path: "/tools/conversion" }])} />
     <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Conversion" }]} />
     <section className="panel">
       <div className="panel-head"><div><div className="category">CATEGORY</div><h1>Conversion Tools</h1><p>Convert data formats, number bases and strings with free browser-based utilities.</p></div></div>

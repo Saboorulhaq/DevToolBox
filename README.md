@@ -1,12 +1,12 @@
 
 # DevToolbox
 
-A fast, minimal collection of browser-based utilities for developers and designers. Everything runs entirely in the browser: no accounts, no backend, and nothing is ever uploaded.
+A fast, minimal collection of browser-based utilities for developers and designers. Most tools run entirely in the browser, with no accounts. The one exception is the Website Speed Test, which sends the URL you enter to the server so it can fetch the page.
 
 ## Features
 
-- **Private by design**: all processing happens on your device. Your text and files never leave it.
-- **No sign-up, no backend**: open the app and start using it.
+- **Private by design**: most tools process your text and files on your device and never upload them. The Website Speed Test is the exception: the URL you enter is sent to the server so it can fetch the page.
+- **No sign-up**: open the app and start using it.
 - **Clean, responsive UI**: works on desktop and mobile, with light and dark themes that follow your system setting.
 - **Collapsible sidebar**: tools are grouped by category and switch instantly, without a page reload.
 - **One-click copy**: results can be copied to the clipboard, with a fallback for non-secure (HTTP) pages.
@@ -116,3 +116,17 @@ Set it to your real domain before deploying, e.g. `NEXT_PUBLIC_SITE_URL=https://
 3. Add its how-to guide in `app/lib/guides.ts`.
 
 The page `/tools/webdev/<slug>`, the hover menu, sitemap and search pick it up automatically.
+
+## Privacy Policy and Contact details (dummy values!)
+
+The Privacy Policy and Contact page currently show DUMMY details from
+`app/lib/site.ts`: "Jane Example", "Exampleland", `contact@example.com` and
+`+1 555 010 0100`. Replace them before going live, either by editing that file or
+by setting these in your hosting environment (these take priority):
+
+- `NEXT_PUBLIC_OPERATOR_NAME`: who runs the site
+- `NEXT_PUBLIC_OPERATOR_COUNTRY`: their country
+- `NEXT_PUBLIC_CONTACT_EMAIL`: public contact email
+- `NEXT_PUBLIC_CONTACT_PHONE`: public phone number (set it to an empty value to hide it)
+
+Update `PRIVACY_UPDATED` in `app/lib/legal.ts` whenever the policy text changes.

@@ -13,6 +13,8 @@ export type Guide = {
   tips: string[];
   /** Frequently asked questions (visible on the page). */
   faq: { q: string; a: string }[];
+  /** Replaces the default privacy note (for tools that are not fully local). */
+  privacyNote?: string;
 };
 
 export const PRIVACY_NOTE =
@@ -437,6 +439,8 @@ export const guides: Record<ToolId, Guide> = {
   "speed-test": {
     seoDescription:
       "Measure a page's response time, size, compression, caching and redirects. Free online website speed test with timing breakdown and findings.",
+    privacyNote:
+      "The URL you enter is sent to our server so it can fetch the page. We do not save it ourselves, but it may appear in our hosting provider's logs. Please don't test URLs that contain passwords, private tokens or personal information.",
     shortName: "Website Speed Test",
     steps: [
       "Enter the full address of the page you want to test, for example https://example.com.",

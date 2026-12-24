@@ -3,17 +3,26 @@ import Link from "next/link";
 import Breadcrumbs from "../../components/Breadcrumbs";
 import { LogoMark } from "../../components/Logo";
 import { tools, toolGroups, toolPath } from "../../lib/tools";
+import { pageMetadata } from "../../lib/seo";
+import { JsonLd, breadcrumbLd } from "../../lib/jsonld";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Web Development Tools",
   description:
     "Free web development tools: color converters, regex tester, diff checker, .htaccess generator, favicon generator, Unix timestamp converter and more.",
-  alternates: { canonical: "/tools/webdev" },
-};
+  path: "/tools/webdev",
+  brand: true,
+});
 
 export default function WebDevIndex() {
   return (
     <main className="shell">
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "Web Dev", path: "/tools/webdev" },
+        ])}
+      />
       <Breadcrumbs
         items={[{ label: "Home", href: "/" }, { label: "Web Dev" }]}
       />
@@ -23,8 +32,10 @@ export default function WebDevIndex() {
             <div className="category">CATEGORY</div>
             <h1>Web Development Tools</h1>
             <p>
-              Everyday utilities for building and maintaining websites. Every
-              tool runs in your browser, so your data stays on your device.
+              Everyday utilities for building and maintaining websites. Most
+              tools run in your browser, so your data stays on your device. The
+              Website Speed Test is the exception: the URL you enter is sent to
+              our server so it can fetch the page.
             </p>
           </div>
         </div>

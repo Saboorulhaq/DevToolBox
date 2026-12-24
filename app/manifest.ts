@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "DevToolbox",
     short_name: "DevToolbox",
-    description: "Free online developer utilities that run in your browser.",
+    description: "Free online developer utilities. Most tools run in your browser.",
     start_url: "/",
     display: "standalone",
     background_color: "#050806",

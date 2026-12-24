@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Tool } from "../lib/types";
 import { PRIVACY_NOTE, type Guide } from "../lib/guides";
 
@@ -39,7 +40,15 @@ export default function ToolGuide({
         ))}
       </dl>
 
-      <p className="guide-privacy">{PRIVACY_NOTE}</p>
+      <p className="guide-privacy">
+        {guide.privacyNote ?? PRIVACY_NOTE}
+        {guide.privacyNote && (
+          <>
+            {" "}
+            <Link href="/privacy">Read the Privacy Policy.</Link>
+          </>
+        )}
+      </p>
     </section>
   );
 }

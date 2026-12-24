@@ -46,7 +46,8 @@ export const footerColumns: FooterColumn[] = [
     title: "DevToolbox",
     links: [
       { label: "About", href: "/about" },
-      { label: "Privacy Policy" },
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Contact", href: "/contact" },
       {
         label: "GitHub",
         href: "https://github.com/Saboorulhaq/DevToolBox",

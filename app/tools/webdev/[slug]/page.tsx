@@ -6,7 +6,8 @@ import { LogoMark } from "../../../components/Logo";
 import ToolGuide from "../../../components/ToolGuide";
 import { getToolBySlug, tools, toolPath, WEBDEV_PATH } from "../../../lib/tools";
 import { guides } from "../../../lib/guides";
-import { SITE_NAME, SITE_URL } from "../../../lib/site";
+import { JsonLd, breadcrumbLd, faqLd, webAppLd } from "../../../lib/jsonld";
+import { pageMetadata } from "../../../lib/seo";
 
 type Params = { slug: string };
 
@@ -28,28 +29,11 @@ export async function generateMetadata({
   const title = /\bonline\b/i.test(tool.name)
     ? tool.name
     : `${tool.name} Online`;
-  return {
-    title: { absolute: title },
+  return pageMetadata({
+    title,
     description: guide.seoDescription,
-    alternates: { canonical: path },
-    openGraph: {
-      type: "website",
-      siteName: SITE_NAME,
-      title: { absolute: title },
-      description: guide.seoDescription,
-      url: path,
-    },
-    twitter: {
-      card: "summary",
-      title: { absolute: title },
-      description: guide.seoDescription,
-    },
-  };
-}
-
-function jsonLd(data: unknown) {
-  // Escape "<" so the JSON can never close the script tag.
-  return JSON.stringify(data).replace(/</g, "\\u003c");
+    path,
+  });
 }
 
 export default async function ToolPage({
@@ -62,54 +46,21 @@ export default async function ToolPage({
   if (!tool) notFound();
 
   const guide = guides[tool.id];
-  const url = `${SITE_URL}${toolPath(tool)}`;
+  const path = toolPath(tool);
 
   const structured = [
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      name: tool.name,
-      url,
-      description: guide.seoDescription,
-      applicationCategory: "DeveloperApplication",
-      operatingSystem: "Any",
-      browserRequirements: "Requires JavaScript",
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Web Dev",
-          item: `${SITE_URL}${WEBDEV_PATH}`,
-        },
-        { "@type": "ListItem", position: 3, name: tool.name, item: url },
-      ],
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: guide.faq.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
-    },
+    webAppLd({ name: tool.name, path, description: guide.seoDescription }),
+    breadcrumbLd([
+      { name: "Home", path: "/" },
+      { name: "Web Dev", path: WEBDEV_PATH },
+      { name: tool.name, path },
+    ]),
+    faqLd(guide.faq),
   ];
 
   return (
     <main className="shell">
-      {structured.map((data, i) => (
-        <script
-          key={i}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLd(data) }}
-        />
-      ))}
+      <JsonLd data={structured} />
 
       <Breadcrumbs
         items={[

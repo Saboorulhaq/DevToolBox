@@ -2,10 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import SiteHeader from "./components/SiteHeader";
 import Footer from "./components/Footer";
-import { SITE_NAME, SITE_URL } from "./lib/site";
-
-const description =
-  "Free online developer tools: epoch & Unix timestamp converter, regex tester, HEX/RGB color converters, diff checker, .htaccess generator, favicon generator and more. Everything runs in your browser.";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -13,19 +10,19 @@ export const metadata: Metadata = {
     default: "DevToolbox — free online developer utilities",
     template: `%s | ${SITE_NAME}`,
   },
-  description,
+  description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
     title: "DevToolbox — free online developer utilities",
-    description,
+    description: SITE_DESCRIPTION,
     url: "/",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "DevToolbox — free online developer utilities",
-    description,
+    description: SITE_DESCRIPTION,
   },
 };
 
