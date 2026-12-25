@@ -5,20 +5,20 @@ import { LogoMark } from "../../../components/Logo";
 import ConversionTool from "../../../components/ConversionTool";
 import { conversionTools, getConversionTool, conversionPath } from "../../../lib/conversion-tools";
 import { pageMetadata } from "../../../lib/seo";
-import { JsonLd, breadcrumbLd, webAppLd } from "../../../lib/jsonld";
+import ToolGuide from "../../../components/ToolGuide";
+import { conversionDescriptions, conversionGuides } from "../../../lib/conversion-guides";
+import { moreGuides } from "../../../lib/conversion-guides-more";
+import { JsonLd, breadcrumbLd, faqLd, webAppLd } from "../../../lib/jsonld";
 
 type Params = { slug: string };
 export function generateStaticParams(): Params[] {
   return conversionTools.map(({ slug }) => ({ slug }));
 }
-const describe = (name: string) =>
-  `${name} online. Convert data, numbers and strings instantly in your browser with this free developer tool.`;
-
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
   const tool = getConversionTool(slug);
   if (!tool) return {};
-  const description = describe(tool.name);
+  const description = conversionDescriptions[slug];
   return pageMetadata({
     title: `${tool.name} Online`,
     description,
@@ -30,16 +30,18 @@ export default async function ConversionToolPage({ params }: { params: Promise<P
   const tool = getConversionTool(slug);
   if (!tool) notFound();
   const path = conversionPath(slug);
+  const guide = conversionGuides[slug] ?? moreGuides[slug];
   return (
     <main className="shell">
       <JsonLd
         data={[
-          webAppLd({ name: tool.name, path, description: describe(tool.name) }),
+          webAppLd({ name: tool.name, path, description: conversionDescriptions[slug] }),
           breadcrumbLd([
             { name: "Home", path: "/" },
             { name: "Conversion", path: "/tools/conversion" },
             { name: tool.name, path },
           ]),
+          ...(guide ? [faqLd(guide.faq)] : []),
         ]}
       />
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Conversion", href: "/tools/conversion" }, { label: tool.name }]} />
@@ -50,7 +52,11 @@ export default async function ConversionToolPage({ params }: { params: Promise<P
         </div>
         <ConversionTool slug={slug} />
       </section>
-      <p className="guide-privacy">Your data never leaves your browser. Conversions run locally on your device.</p>
+      {guide ? (
+        <ToolGuide tool={tool} guide={guide} />
+      ) : (
+        <p className="guide-privacy">Your data never leaves your browser. Conversions run locally on your device.</p>
+      )}
     </main>
   );
 }

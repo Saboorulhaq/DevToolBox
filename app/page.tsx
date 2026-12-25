@@ -77,14 +77,9 @@ export default function Home() {
           Test, which sends the URL you enter to our server so it can fetch the
           page.
         </p>
-        <div className="hero-actions">
-          <Link className="explore" href={WEBDEV_PATH}>
-            Browse Web Dev tools
-          </Link>
-          <Link className="explore explore-alt" href={CONVERSION_PATH}>
-            Browse Conversion tools
-          </Link>
-        </div>
+        <a className="explore" href="#home-popular">
+          Popular tools ↓
+        </a>
       </section>
 
       <section className="home-section" aria-labelledby="home-categories">

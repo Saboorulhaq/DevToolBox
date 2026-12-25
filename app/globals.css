@@ -1894,3 +1894,13 @@ a.mega-link:focus-visible {
   margin-top: -8px;
   font-size: 0.9rem;
 }
+
+.guide .code-block {
+  max-width: 760px;
+  margin: 0 0 12px;
+  overflow-x: auto;
+}
+
+#home-popular {
+  scroll-margin-top: 90px;
+}
